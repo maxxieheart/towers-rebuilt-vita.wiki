@@ -1,0 +1,1 @@
+*The Towers Rebuilt is an unofficial, non-commercial port. It contains no game data: you need your own copy of the game. Not affiliated with or endorsed by Electronic Arts, Stormfront Studios, Middle-earth Enterprises, New Line Cinema, Warner Bros., Microsoft or Sony.*
