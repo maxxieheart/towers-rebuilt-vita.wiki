@@ -60,6 +60,15 @@ What the engine (Stormfront Studios, 2002) does, in the order a level runs. Addr
 - Cut-scenes ask for their own field of view (`fov_want`, applied at `0xe3060`): Fangorn's opening is at 25°, not 45°.
 - On the Vita's wider screen the prologue camera shows 72° across where a 4:3 TV showed 58°. The camera's placement was
   measured from the original's memory (21.4 behind and 11.1 above Isildur).
+- **After a hard cut** to a script camera, the stick keeps the heading it had before (`ClPlayer::cameraHasCut`,
+  `0x97e10`) until the stick is moved clearly; without it the hero turns mid-run at every cut.
+- A timed double-tread camera sends its script **trigger 11** when it reaches its end; scripts can wait for it.
+- The levels' camera objects use these kinds (from a run of all 14): "prison" (1, a camera kept inside an area, the
+  most common), anchored (4), tread and double tread on rails (5, 6), the boss camera (12), the clamped spline (13,
+  Weathertop); besides them the game's own cut-scene camera (16) and death views (18, 20).
+- **The death view** (`0x69130`): only when nothing is in the way 30 units above the hero (under a roof the game goes
+  straight to the menu). For 10 seconds the clock slows from half speed to a stop, the HUD goes, the burning Eye film
+  fades in over the hero (`0xe94e0`, its alpha), then the mission is lost and the menu shows over the Eye.
 
 ## 5.5 Cut-scenes ("bard")
 

@@ -56,6 +56,14 @@ Things learned the hard way:
 
 Never copy `build/vita/eboot.bin` (the test app) over the game: it crashes at start.
 
+**Big folders over Wi-Fi** (a whole data folder, gigabytes): `scp -r` breaks off when the connection resets, and
+ssh-vita's scp can hang after the last byte of a large file without ever returning. Copy file by file instead: skip
+files whose size on the Vita (`stat`) already matches, run each `scp` in the background and stop it once the Vita's
+copy has the full size. Long `ssh vita "stat a; stat b; ..."` chains can fail ("exec request failed"): ask in batches
+or one file at a time. A test with other data goes into a new folder beside the real one, and the two are swapped by
+renaming (`mv`), never by deleting; keep `eboot.bin.bak` and `game.txt.bak` while a test program or test settings are
+in place, and put everything back afterwards.
+
 ## 3.4 The game log
 
 The test build writes `ux0:data/lotr/game-log.txt` and keeps the one before as `game-log-previous.txt`. **After a crash
@@ -144,6 +152,15 @@ pictures are taken from the same spot.
 Traps: the standard start script presses Start to skip the opening film; when jumping straight into a level that press
 pauses the game. Use only the menu presses (`@4`) then. Also, the original's PC recompilation has render faults of its
 own: no fire light on the ground, no snow, solid bushes in Fangorn. Do not copy those.
+
+**Numbers instead of pictures.** With `TT_POSLOG=500` set before `run.sh`, the original writes the hero's position
+(`[POS] <ms> x y z`) and the player camera's position, look-at point and kind (`[CAM] ... type <n>`) every half second
+of game time into `<folder>/twotowers_log.txt`; the port's `-log-hero` prints the same each second. Fights never go the
+same way twice, so pictures of two runs drift apart: compare the camera **at moments when the hero stands on the same
+spot** in both (right after the opening scene is best). Hard difficulty in the original: export
+`TT_POKE8=1BB2A4:<mission>,4AB69C:2` and call `run.sh` without the mission argument (it would overwrite the variable).
+In the port: `LOTR_DIFFICULTY=0..3`. Some views only happen in some places: the death view (5.4) needs open sky above
+the hero, so a death under a roof shows nothing to compare.
 
 ## 3.10 What a player sees comes first
 

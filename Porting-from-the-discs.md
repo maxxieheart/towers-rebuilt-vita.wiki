@@ -170,3 +170,35 @@ credited in `docs/third-party.md` and built from the player's own copy.
 - `tools/formats/`: disc extractors, symbol and demangling tools, function classifier and matchers, the Lua dumper,
   every format exporter.
 - `tools/xbox/`: the vertex and pixel shader translators, render-function survey, debug-label finder.
+- `tools/installer/`: the Windows installer (one `.exe`, PyInstaller) that makes the Vita folder from the player's disc
+  images, USA or European.
+- `tools/formats/xbe_map.py`: finds where a table of one program sits in another build (by the code that uses it, then
+  by its data with the addresses masked out).
+
+## 4.13 Discs from other regions
+
+The port was built on the USA discs. The European ones were added later, through the installer; what was learned:
+
+**Start by comparing, file by file.** Checksums first (most files are identical), then for each differing file the
+assets inside it (most are identical in place), then the program. Name hashes and padding often differ while the
+content is the same: compare the data, not the bytes.
+
+**The European Xbox disc** (`Default.xbe` `6bcf4cd9...`, 20 KB larger):
+- Each level is split in two: the world in `WORLDS/<level>.XBW`, everything else per language and hero in
+  `<lang>/Worlds/<level>.SF<hero>` (zlib). The installer puts them back together the USA way (the world after the
+  scripts, each asset at its old alignment), so the game needs no second reader.
+- 127 music and ambience tracks are **WMA** (each a whole ASF file inside the bank), which the port cannot play. The
+  installer decodes them with FFmpeg and writes Xbox ADPCM again (`xadpcm.c`: about 7 hours of sound in 2 minutes).
+- The stream-name files are a newer XACT version (6): the header is 4 bytes longer. Reading them as version 5 crashed
+  the third level; check every sound-bank header's version.
+- The program's tables moved by a constant inside three address ranges (`src/game/xbe_regions.c`); the game picks the
+  build by the program's size and certificate region and moves each address it reads. A few values really differ
+  (the load / save title box, one HUD record).
+- Films exist once per language (`_UK`, `_DE`, ...); English is `_UK`.
+
+**The European PS2 disc** (`SLES_512.52` `ff9bedd0...`): the same pictures and English texts, its films in `FMV/UK`.
+The loading screens' table sits at the same address, but every height is **32 more** (PAL's 512 lines centre the USA's
+448): the game takes 32 off when it reads this program.
+
+**Discs hold leftovers.** The PS2 disc's NEWLINE, SFSLOGO and TITLECRD films are played by neither console (both play
+`LOGOS`); the port added the last two at start-up, skipped when they are not there.

@@ -138,13 +138,33 @@ python tools/hook_list.py                          # hooks nobody fills
 python tools/vita_trophies.py --check <TROPHY.TRP> # what a trophy pack holds
 ssh vita 'sha256sum ux0:app/LOTR00002/eboot.bin'   # which program is installed
 ssh vita 'ls -l ux0:data/' | grep psp2dmp          # crash dumps
+TT_POSLOG=500 bash tools/original/run.sh <dir> <pad> 72 <mission>   # the original's hero and camera, in numbers
 ```
 
 To read what a level's scripts do, dump them (`tools/formats/luadump.py`) and search for an object's name, its
 `OnTrigger` or `OnAnimStateEnter`, and the `PUSHINT.s <n>` before each `LIBCALL` (n is the binding number; its name is
 in the bindings table, e.g. 250 `ShowSector`, 38 `SetMotionState`, 28 `SetTarget`).
 
-## 8.10 Keeping the notes useful
+## 8.10 Finding what was ported but never connected
+
+A part can match the original exactly in the oracle and still do nothing in the game, because the line that hands it
+to the rest of the game was never written. A player then notices something missing (the bow's target glow sat at the
+hero's feet; heads never turned; smoke never drifted; arrows never set off triggers). Look for these on purpose:
+
+- `python tools/hook_list.py`: every hook in a `*Hooks` set that the code calls and nothing fills.
+- **Single function pointers with a do-nothing default** are invisible to that tool (`pfx_hook_wind = no_wind`): scan
+  for every file-level function pointer and check that something assigns it.
+- **Finished functions nobody calls** (`player_camera_has_cut` existed, matched the original, and was never called).
+- For each gap, read what the original does at that call (the recompiled C, `sub_<address>`), then decide: missing
+  (connect it, test it), done another way (name where), or harmless (vibration: the Vita has none; dev-only switches).
+  Groups can be checked in parallel; check every finding against the code before acting on it.
+- Then look at the result in the original and the port side by side (3.9): pictures for looks, the `[POS]` / `[CAM]`
+  numbers for the camera.
+
+The audit for version 1.8 found 16 real gaps this way; the rest of the list is written down in that version's
+commit as harmless or done elsewhere.
+
+## 8.11 Keeping the notes useful
 
 - Each fix goes into the commit message (what was wrong, why, how checked, numbers), and lasting findings into the right
   file in `docs/` (`verification.md` for checks, `vita-testing.md` for console measurements, `renderer.md`, ...).

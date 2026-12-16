@@ -19,18 +19,19 @@ the record of every check). Paths like `src/app/level.c` are files in the [repos
 | 1 | [How this port was made](How-this-port-was-made) | The big picture: the plan, the two discs, the "oracle", the shape of the code, how long things took |
 | 2 | [Porting to the PS Vita](Porting-to-the-PS-Vita) | The machine itself: CPU cores, the graphics chip, vitaGL and its traps, memory, shaders, speed, films, sound, input, packages, trophies |
 | 3 | [Testing on the Vita and in Vita3K](Testing-on-the-Vita) | The everyday loop: building, installing, reading the log, screenshots over SSH, crash dumps, the emulator's own faults |
-| 4 | [Porting a PS2 / Xbox game from its discs](Porting-from-the-discs) | The method: symbols, Ghidra, matching two versions of the same program, the Lua script heap, file formats, floating point |
+| 4 | [Porting a PS2 / Xbox game from its discs](Porting-from-the-discs) | The method: symbols, Ghidra, matching two versions of the same program, the Lua script heap, file formats, floating point, discs from other regions (European Xbox and PS2) |
 | 5 | [How The Two Towers works inside](How-The-Two-Towers-works-inside) | The engine: bundles, objects and messages, scripts, brains and animation machines, cameras, cut-scenes, the world and its portals, effects |
 | 6 | [Level by level](Level-by-level) | What each level does, its traps, and the bugs found in it with their causes |
-| 7 | [What the port adds](What-the-port-adds) | Everything the original does not have: checkpoints, look-round camera, sharper textures, languages, trophies, co-op, Versus ... |
-| 8 | [Tips for developers](Tips-for-developers) | Rules, commands, test switches, how to hunt a picture bug, how to measure speed, what not to try again |
+| 7 | [What the port adds](What-the-port-adds) | Everything the original does not have: checkpoints, look-round camera, sharper textures, languages, trophies, co-op, Versus, the installer ... |
+| 8 | [Tips for developers](Tips-for-developers) | Rules, commands, test switches, how to hunt a picture bug, how to measure speed, how to find what was ported but never connected, what not to try again |
 | 9 | [Glossary](Glossary) | The words used everywhere in this project, explained |
 
 ## The five lessons that matter most
 
 1. **Compare with the original, always.** A function is only "done" when it gives the same results as the original on
    thousands of real and random inputs, and a picture is only "right" when it matches a picture of the original game
-   from the same place. Weeks of function checks missed faults that one hour of side-by-side pictures found.
+   from the same place. Weeks of function checks missed faults that one hour of side-by-side pictures found. And a
+   part that matches is only useful once the game calls it: look for the unconnected ones too (chapter 8.10).
 2. **The real Vita is the judge, not the emulator.** Vita3K hid real graphics-chip bugs and also crashed for reasons
    of its own. Confirm on the console before changing more code.
 3. **The Vita's problem is the number of things drawn, not their size.** Joining draws, one texture sheet for

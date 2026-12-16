@@ -86,12 +86,20 @@ and where each lives. Players' instructions are in `docs/how-to-play.md`; this p
 - Oil fires do **half** damage to the heroes (13AMON1), full to the Uruks.
 - No custom checkpoints in levels without a prepared start.
 - The heat haze stays **on** on the Vita (`no-haze` in game.txt switches it off).
+- After the opening film, the PS2 disc's **Stormfront Studios logo and title card** (which neither console ever
+  showed), only when they were made from a PS2 disc.
 
 ## 7.8 Packaging
 
 - **Version 1.0** went public as *The Towers Rebuilt*, with the port's own pictures only, never the game's.
 - **Version 1.5** merged another developer's fork (co-op, Versus, extra heroes, Impossible, 39 languages, 91 trophies,
   the Vita manual).
+- **Version 1.8** added the installer, the European Xbox and PS2 discs and 16 connections the port had left unwired.
 - A **personal build** can use the game's own pictures, made from the player's own disc: the bubble, the LiveArea, the
   trophy pictures and the manual's stills.
 - The manual (46 pages) follows the layout of the printed PS2 manual with the port's own words.
+- **The installer** (`TowersRebuiltInstaller.exe`, about 12 MB) makes the whole Vita folder from the player's disc
+  images with nothing to build: it reads the images directly, checks their versions (USA or European, Xbox and PS2),
+  converts the films and the European music with FFmpeg (downloaded only when needed), downloads the translations and
+  the latest `LOTR.vpk`, and writes a READ ME for copying. Its window has its own look (dusk blue, Uncial Antiqua like
+  the game's menus).
