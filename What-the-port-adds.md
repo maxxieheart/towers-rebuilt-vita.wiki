@@ -32,6 +32,20 @@ and where each lives. Players' instructions are in `docs/how-to-play.md`; this p
   their look (1,040 textures), and Real-ESRGAN upscales for the rest. Packed per level (`hd/<level>.htp`), read whole on
   another core while the level loads. No measured speed cost; 4x takes 207 MB on the card and leaves at least 42.5 MB of
   graphics memory free.
+
+  | | **2x** (`hd/2x/<level>.htp`) | **4x** (`hd/<level>.htp`, **the default**) |
+  |---|---|---|
+  | Small textures (up to 64 pixels across) | four times as large | four times as large |
+  | The levels' 128-pixel textures (walls, floors, ground) | **twice** as large | **four times** (to 512) |
+  | Characters and props (up to 256 pixels) | twice as large | twice as large |
+  | All 14 levels on the card | about 105 MB | about 207 MB |
+  | On the Vita | | 54-60 frames a second, loading about 2 s longer a level |
+
+  Both sets are made from the same enlarged pictures; only the packing differs (`HD_BIG=1` for 4x in
+  `tools/hd_textures.py`). *Regular* uses the disc's own textures. The setting is kept in `SETTINGS.CFG` and applies
+  from the next level on; a new player starts on 4x (`fe_settings.textures = 2`). Without an `hd` folder on the card
+  every setting looks like Regular. The installer can make both sets from the player's own copy of the pack (pack
+  pictures only: where the pack has none, the disc's texture stays).
 - **Heat haze, motion blur, lens drops** on the Vita reuse the last shown picture (chapter 2) instead of copying the
   screen.
 - **Background crowds**, **weapon trails**, **stuck arrows**, **burning**, **marks on the ground** and **the floor mirror**
@@ -98,8 +112,11 @@ and where each lives. Players' instructions are in `docs/how-to-play.md`; this p
 - A **personal build** can use the game's own pictures, made from the player's own disc: the bubble, the LiveArea, the
   trophy pictures and the manual's stills.
 - The manual (46 pages) follows the layout of the printed PS2 manual with the port's own words.
-- **The installer** (`TowersRebuiltInstaller.exe`, about 12 MB) makes the whole Vita folder from the player's disc
+- **The installer** (`TowersRebuiltInstaller.exe`) makes the whole Vita folder from the player's disc
   images with nothing to build: it reads the images directly, checks their versions (USA or European, Xbox and PS2),
   converts the films and the European music with FFmpeg (downloaded only when needed), downloads the translations and
   the latest `LOTR.vpk`, and writes a READ ME for copying. Its window has its own look (dusk blue, Uncial Antiqua like
-  the game's menus).
+  the game's menus). Optional: given the player's own GameCube HD pack folder, it makes the sharper textures (both
+  sets, above) with `tools/hd_pack.py` and `tools/hd_textures.py`, from the pack's pictures only (about 25 minutes,
+  216 MB; its textures equal the hand-made set's, except the see-through ones' outlines, taken from the pack). It needs
+  numpy and Pillow, so the program is about 31 MB.
