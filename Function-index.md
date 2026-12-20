@@ -1147,7 +1147,7 @@ How to read it:
 | `ls_update_mission` | `0x76440` |  |
 | `ls_char_right` | `0x76740` |  |
 | `ls_char_left` | `0x76800` |  |
-| `greet` *(file)* | `0x73830` |  |
+| `ls_greet` | `0x73830` |  |
 | `fe_levelselect_enter` | `0x768c0` |  |
 | `map_moved` *(file)* |  |  |
 | `menu_moves` *(file)* |  |  |
