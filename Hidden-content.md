@@ -1,6 +1,6 @@
-# 11. Hidden content on the disc
+# 10. Hidden content on the disc
 
-[Home](Home) · previous: [Function index](Function-index)
+[Home](Home) · previous: [Function index](Function-index) · next: [Glossary](Glossary)
 
 What the US Xbox disc holds that the finished game never plays or shows: cut voice, spare pictures, films that are named
 but missing, text no screen uses, and developer leftovers. Searched 2026-12-17 over every file on the disc (sounds,
@@ -107,4 +107,4 @@ neither disc.
   statistics printout names GATE1, FANG1, a TEST1 level and a fourth hero called "Some Dude". The program knows only
   aragorn, legolas, gimli and isildur as heroes.
 
-[Home](Home) · previous: [Function index](Function-index)
+[Home](Home) · previous: [Function index](Function-index) · next: [Glossary](Glossary)

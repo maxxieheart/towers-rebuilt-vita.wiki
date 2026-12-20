@@ -24,9 +24,9 @@ the record of every check). Paths like `src/app/level.c` are files in the [repos
 | 6 | [Level by level](Level-by-level) | What each level does, its traps, and the bugs found in it with their causes |
 | 7 | [What the port adds](What-the-port-adds) | Everything the original does not have: checkpoints, look-round camera, sharper textures, languages, trophies, co-op, Versus, the installer ... |
 | 8 | [Tips for developers](Tips-for-developers) | Rules, commands, test switches, how to hunt a picture bug, how to measure speed, how to find what was ported but never connected, what not to try again |
-| 9 | [Glossary](Glossary) | The words used everywhere in this project, explained |
-| 10 | [Function index](Function-index) | Every function in the port's C code (4,264), file by file, with the original Xbox function it replaces (1,350 of them) and a line on what it does; made by `tools/function_index.py` |
-| 11 | [Hidden content](Hidden-content) | What the disc holds that the game never uses: cut voice lines and cut-scene voice tracks, a Frodo map picture, foreign "Loading" banners, missing Orthanc and E3 films, unused text, script commands and developer leftovers |
+| 9 | [Function index](Function-index) | Every function in the port's C code (4,264), file by file, with the original Xbox function it replaces (1,350 of them) and a line on what it does; made by `tools/function_index.py` |
+| 10 | [Hidden content](Hidden-content) | What the disc holds that the game never uses: cut voice lines and cut-scene voice tracks, a Frodo map picture, foreign "Loading" banners, missing Orthanc and E3 films, unused text, script commands and developer leftovers |
+| 11 | [Glossary](Glossary) | The words used everywhere in this project, explained |
 
 ## The five lessons that matter most
 

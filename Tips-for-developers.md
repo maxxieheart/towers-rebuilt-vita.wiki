@@ -1,6 +1,6 @@
 # 8. Tips for developers
 
-[Home](Home) · previous: [What the port adds](What-the-port-adds) · next: [Glossary](Glossary)
+[Home](Home) · previous: [What the port adds](What-the-port-adds) · next: [Function index](Function-index)
 
 What to know before changing the port: the rules it follows, the test switches, and how its bugs were hunted.
 

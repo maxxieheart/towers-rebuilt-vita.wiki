@@ -8,9 +8,9 @@
 6. [Level by level](Level-by-level)
 7. [What the port adds](What-the-port-adds)
 8. [Tips for developers](Tips-for-developers)
-9. [Glossary](Glossary)
-10. [Function index](Function-index)
-11. [Hidden content](Hidden-content)
+9. [Function index](Function-index)
+10. [Hidden content](Hidden-content)
+11. [Glossary](Glossary)
 
 **Elsewhere**
 - [The code and the README](https://github.com/maxxieheart/towers-rebuilt-vita)

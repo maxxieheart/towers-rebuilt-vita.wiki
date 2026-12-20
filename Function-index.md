@@ -1,6 +1,6 @@
-# 10. Function index
+# 9. Function index
 
-[Home](Home) · previous: [Glossary](Glossary) · next: [Hidden content](Hidden-content)
+[Home](Home) · previous: [Tips for developers](Tips-for-developers) · next: [Hidden content](Hidden-content)
 
 Every function in the port's C code (`src/`), folder by folder and file by file, with the original's function it
 replaces where the code's comments name it. Made by `python tools/function_index.py <file.md>` from the code itself: run it
@@ -5239,4 +5239,4 @@ How to read it:
 | `trophy_main` *(file)* |  |  |
 | `plat_trophy_unlock` |  |  |
 
-[Home](Home) · previous: [Glossary](Glossary) · next: [Hidden content](Hidden-content)
+[Home](Home) · previous: [Tips for developers](Tips-for-developers) · next: [Hidden content](Hidden-content)

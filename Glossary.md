@@ -1,6 +1,6 @@
-# 9. Glossary
+# 11. Glossary
 
-[Home](Home) · previous: [Tips and tricks](Tips-for-developers) · next: [Function index](Function-index)
+[Home](Home) · previous: [Hidden content](Hidden-content)
 
 The words used across this project's notes, logs and code, in plain language.
 
