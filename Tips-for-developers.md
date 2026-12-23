@@ -69,6 +69,12 @@ Test switches (environment variables, or `LOTR_X=value` lines in `game.txt` on t
 | `LOTR_TROPHIES=1` | count trophies in skipped test levels too |
 | `LOTR_BUSY=ms` | waste time each frame (tests the frame-rate option) |
 
+For the menus: the words `select` (straight to the map, everything open) and `shop` (straight to the shop);
+`LOTR_MENU_PRESS="frame:hexbuttons,..."` presses buttons in the menus (frames counted from the program's start);
+`LOTR_MENU_SHOT_EVERY=N` takes a picture of the menus every N frames. `build/pc/fe_view.exe <disc>/xbox --screen N
+--frames F --shot f.bmp` draws one menu screen on its own at the Vita's size: `--screen 9 --results-demo` the results
+with counts, `--level-up` the same while levelling up, `--screen 10` the shop.
+
 Remember that **two runs are only comparable if they take the same path**: with `-auto` and `LOTR_FIXED_STEP` they do,
 but a different camera or a cheat can change what happens. Compare frames by their content, not only by number.
 
@@ -90,6 +96,10 @@ but a different camera or a cheat can change what happens. Compare frames by the
    whole. After removing, check `git diff` and restore any file that had only test changes with `git checkout -- <file>`.
 6. **Fix, then check ordinary play did not change**: the same automatic run with and without the fix, comparing
    pictures frame by frame.
+7. **A page drawn wider than it was made**: everything on it must follow the same rule - the background picture, the
+   pieces drawn over it, the effects started at their places, any 3D figure. When the shop's and the results' pieces
+   moved one way and the picture another, the white knots in the picture slid out from under the grade columns (up to
+   90 pixels); only the player noticed. Draw the screen alone with `fe_view` and look at what the picture itself shows.
 
 ## 8.5 Hunting a speed problem
 

@@ -51,6 +51,16 @@ and where each lives. Players' instructions are in `docs/how-to-play.md`; this p
 - **Background crowds**, **weapon trails**, **stuck arrows**, **burning**, **marks on the ground** and **the floor mirror**
   were all in the original's data or code and are drawn; their ground tint follows the light map.
 - **The background colour** is the level's fog colour, so switched-off sectors and gaps do not show as bright holes.
+- **The wide screen.** The game's pages are made for a 4:3 TV (640 units across); the Vita's screen is 16:9. The main
+  menu and the options are enlarged about their middle (`view_begin` in `fe_gl.c`); the map, the hero choice and the
+  codes fill 92.5% of the screen, a little stretched (`view_page`). The shop and
+  the results (on request) fill the whole width without looking stretched (`view_wide`): the hero's face at the left
+  stays as it is, the picture is widened more and more after it and then evenly to the right edge
+  (`hud_gl_wide_x`), and every piece over it keeps its own shape but moves to where the widened picture has its place.
+  Pieces that belong together move as one: each grade column, the level number with its word, the score with its
+  label, the experience meter (the tables `res_with` and `buy_with`). The four grade knots stretch with the picture,
+  which has them too, in white, under them. The effects started at a piece's place and the shop's 3D hero move with
+  that piece; the Help button stays in the middle of the screen. Films: chapter 2.7.
 
 ## 7.4 Languages
 

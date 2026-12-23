@@ -4,7 +4,7 @@
 
 Every function in the port's C code (`src/`), folder by folder and file by file, with the original's function it
 replaces where the code's comments name it. Made by `python tools/function_index.py <file.md>` from the code itself: run it
-again after changes. **4264 functions** in 183 files, **1350** with the original Xbox function's
+again after changes. **4283 functions** in 183 files, **1351** with the original Xbox function's
 address (the rest are the port's own: drawing, the Vita, the menus' extras, tests' helpers, or small helpers of a
 ported function).
 
@@ -17,20 +17,20 @@ How to read it:
 
 ## Folders
 
-- [`src/app`](#srcapp) - 189 functions
+- [`src/app`](#srcapp) - 191 functions
 - [`src/game`](#srcgame) - 100 functions
 - [`src/game/anim`](#srcgameanim) - 134 functions
 - [`src/game/bard`](#srcgamebard) - 186 functions
 - [`src/game/camera`](#srcgamecamera) - 178 functions
-- [`src/game/frontend`](#srcgamefrontend) - 190 functions
+- [`src/game/frontend`](#srcgamefrontend) - 191 functions
 - [`src/game/fx`](#srcgamefx) - 198 functions
 - [`src/game/hud`](#srcgamehud) - 100 functions
 - [`src/game/player`](#srcgameplayer) - 215 functions
 - [`src/game/script`](#srcgamescript) - 52 functions
 - [`src/game/world`](#srcgameworld) - 1816 functions
-- [`src/platform`](#srcplatform) - 785 functions
-- [`src/platform/pc`](#srcplatformpc) - 56 functions
-- [`src/platform/vita`](#srcplatformvita) - 65 functions
+- [`src/platform`](#srcplatform) - 797 functions
+- [`src/platform/pc`](#srcplatformpc) - 57 functions
+- [`src/platform/vita`](#srcplatformvita) - 68 functions
 
 ## src/app
 
@@ -94,6 +94,7 @@ How to read it:
 | `hero_shot` *(file)* |  |  |
 | `bolt_red` *(file)* |  |  |
 | `bolt_begin` *(file)* |  |  |
+| `start_bolts` *(file)* |  | the bolts that have just left |
 | `draw_projectiles` *(file)* |  |  |
 | `draw_crowds` *(file)* |  |  |
 | `is_guest` *(file)* |  | (a cinematic brings the hero as a look of its own |
@@ -242,6 +243,7 @@ How to read it:
 |---|---|---|
 | `load` *(file)* |  |  |
 | `keep` *(file)* |  |  |
+| `trophies_keep` |  | the counts that have grown |
 | `earn` *(file)* |  |  |
 | `count_add` *(file)* |  | a count grown by n |
 | `set_add` *(file)* |  | an item put into a set |
@@ -1159,6 +1161,7 @@ How to read it:
 
 | Function | Original | What it does |
 |---|---|---|
+| `arena_has` *(file)* |  | Weathertop's files hold Aragorn and Isildur only (01weat1.bfl and .bfg have no hero |
 | `sfx` *(file)* |  |  |
 | `particle` *(file)* |  |  |
 | `particle_on` *(file)* |  |  |
@@ -4205,6 +4208,9 @@ How to read it:
 | `view_2d` *(file)* |  | (back to the records after something in 3D) |
 | `view_begin` *(file)* |  | lines in view of the page's 480, the first of them, how dark the sides' outer edge is (0 not, 1 black) |
 | `view_page` *(file)* |  | a page with a burning edge (the map, Load, Save) |
+| `view_wide` *(file)* |  | (on request) a page across the whole screen, its lines as view_begin's |
+| `wide_draw` *(file)* |  | a screen's records, on view_wide's page as hud_gl_draw_wide has them (with = the page's x each goes with) or else as they are |
+| `wide_k` *(file)* |  | view_wide(448, ...)'s k (its 2D layer's width / 640) for this screen, also before it is drawn (the effects) |
 | `figure_x` *(file)* |  | a figure's x (of the 4:3 middle they are drawn in, 640 across) on the page |
 | `view_end` *(file)* |  |  |
 | `figures_draw` *(file)* | `0xca930` | the figures between the screen's records and what comes over them (0xCA930's place) |
@@ -4221,6 +4227,7 @@ How to read it:
 | `names_free` *(file)* |  |  |
 | `row_name` *(file)* |  |  |
 | `mm_languages` *(file)* |  |  |
+| `arrows_draw` *(file)* |  | a row's choice between its arrows |
 | `mm_versus` *(file)* |  | the port's Versus set-up, laid out as TooTawersRecomp's |
 | `mm_coop` *(file)* |  | the port's Co-op screen, laid out as TooTawersRecomp's |
 | `mm_draw` *(file)* | `0x78f50` drawScreen | drawScreen 0x78F50 |
@@ -4258,6 +4265,7 @@ How to read it:
 | `opt_choice` *(file)* |  | a row of choices |
 | `ascii16` *(file)* |  | one of the port's own words in the language chosen |
 | `cheat_text` *(file)* |  | the cheats' list over the options |
+| `cheat_state` *(file)* |  | on, off or done, at the right |
 | `cheats_draw` *(file)* |  |  |
 | `film_name` *(file)* |  |  |
 | `films_draw` *(file)* |  |  |
@@ -4292,6 +4300,7 @@ How to read it:
 | `cr_draw` *(file)* |  |  |
 | `pfx_stop` *(file)* |  |  |
 | `pfx_y` *(file)* |  | The places are for a page of 448 lines |
+| `wide_effect_x` *(file)* |  | (view_wide's screens) an effect where the stretched page has the piece it lies on, moved as that piece's records (buy_with, res_with) - they are ... |
 | `pfx_start` *(file)* |  |  |
 | `fe_gl_particle` |  | fe_hooks.particle |
 | `fe_gl_particle_at_entry` | `0xcb720` | an entry started at another entry's place (0xCB720 with the place table's x, y) |
@@ -4517,6 +4526,8 @@ How to read it:
 | `glyph_mark` *(file)* |  | The titles' font (2) has no small letters of its own and, of those with a mark, only some |
 | `glyph` *(file)* |  |  |
 | `advance` *(file)* |  |  |
+| `thin_space` *(file)* |  | The space in Japanese, Korean, Chinese and Thai has no width (a place where a line may break |
+| `space_width` *(file)* |  |  |
 | `split_lines` *(file)* |  |  |
 | `as_seen` *(file)* |  |  |
 | `hud_gl_font_height` |  |  |
@@ -4533,6 +4544,8 @@ How to read it:
 | `hud_gl_fill_sides` |  |  |
 | `side_strip` *(file)* |  | one side of a wide screen |
 | `hud_gl_draw` |  |  |
+| `hud_gl_wide_x` |  | the page's x on a page k times as wide (640 k across) |
+| `hud_gl_draw_wide` |  | records over a screen k times as wide as their page |
 | `hud_player_init` |  |  |
 | `hud_player_health` |  |  |
 | `sub_rd32` *(file)* |  |  |
@@ -4543,7 +4556,8 @@ How to read it:
 | `hud_subs_line` |  |  |
 | `hud_subs_key` |  |  |
 | `hud_subs_tick` |  | displaySubtitles (PS2 0x29CD40) |
-| `hud_subs_draw` |  |  |
+| `hud_subs_draw` | `0xdb830` | a subtitle line across the whole screen, as hud_subs_draw_in draws it (drawSubtitleText, Xbox 0xDB830) |
+| `hud_subs_draw_in` |  | the same in the part of the screen from x left, width across |
 | `strings_find` *(file)* |  |  |
 | `string_text` *(file)* |  |  |
 | `string_in` *(file)* |  |  |
@@ -4750,6 +4764,7 @@ How to read it:
 | `screen2d_fan` |  |  |
 | `screen2d_width` |  |  |
 | `screen2d_shift` |  |  |
+| `screen2d_shift_now` |  |  |
 | `screen2d_end` |  |  |
 | `screen2d_free` |  |  |
 | `fader_fade_in` |  |  |
@@ -5112,6 +5127,7 @@ How to read it:
 | `plat_set_save_root` |  |  |
 | `plat_save_root` |  |  |
 | `save_path` *(file)* |  |  |
+| `plat_save_write_later` |  | a small settings file, written at once (on the Vita by a thread of its own, in plat_vita.c) |
 | `plat_save_write` |  |  |
 | `plat_trophy_unlock` |  |  |
 | `plat_save_read` |  |  |
@@ -5159,6 +5175,7 @@ How to read it:
 | Function | Original | What it does |
 |---|---|---|
 | `arena_init` *(file)* |  |  |
+| `arena_end` *(file)* |  | given back when the player has returned all of it (also after a film that did not open |
 | `mem_alloc` *(file)* |  |  |
 | `mem_free` *(file)* |  |  |
 | `on_event` *(file)* |  |  |
@@ -5208,6 +5225,8 @@ How to read it:
 | `plat_save_root` |  |  |
 | `save_path` *(file)* |  |  |
 | `plat_save_write` |  |  |
+| `later_main` *(file)* |  | the thread that writes the small settings files |
+| `plat_save_write_later` |  | a small settings file written by that thread, the game not waiting (written at once if there is no thread or no room) |
 | `read_whole` *(file)* |  |  |
 | `plat_save_read` |  |  |
 | `plat_save_delete` |  |  |

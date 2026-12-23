@@ -136,6 +136,17 @@ and which because of the graphics chip (chapter 3).
 - Total load times: 2.1 s (the Saruman scene) to about 10 s (Gates, Amon Hen).
 - Reading the 11 MB main-menu file took 0.9 s every time a menu opened. It is now kept in memory after the first read
   (the C heap has 128 MB and peaks at about 35–47 MB).
+- Two places still read it again, about 1.2 s each: the hero choice after the shop (its 3D heroes, which the shop had
+  replaced with its own), and Options opened from a level's pause menu when that level was started from the hero
+  choice. The second was a one-frame leftover: the first frame of a menu after a level drew the last screen shown
+  before it, and drawing the hero choice loaded its heroes. Now the heroes come from the kept file (`figures_from` in
+  `fe_gl.c`), and the last screen is forgotten when a level starts (`fe_gl_free`). Whoever hands `fe_gl_load` the file
+  must keep it until `fe_gl_free` (the test tools `fe_view` and `vita_test` do).
+- **The card wakes up slowly.** After a quiet while, writing a one-byte file (`FPS.CFG`, when SELECT switches the
+  frame counter) stood the game still for 1.9 s; the same write a moment later took no time. The small settings files
+  (`FPS.CFG`, `SETTINGS.CFG`) are now written by a thread of their own (`plat_save_write_later` in `plat_vita.c`: the
+  newest of each name, through a `.tmp` file and a rename like the saves). The saved games themselves are still
+  written at once, while the game shows that it is saving.
 - Packing the sharper textures with zlib would shrink Amon Hen's from 25 to 16 MB (about a second faster per level),
   at the cost of converting and re-copying all of them. This was tested on the PC but not done.
 
@@ -146,6 +157,11 @@ and which because of the graphics chip (chapter 3).
 - The player needs its own memory (see 2.2) and **patience**: it gave up after 30 frames before; the real Vita needs up
   to several seconds to start. It now waits up to 8 s, and 0.3 s after the last picture.
 - Vita3K fakes the decoder's memory, so films played there long before they played on the console.
+- **The story's films** have a wide picture between bars (lines 66 to 411 of 480): on the Vita they are enlarged to the
+  screen's width, the bars cut off, and their subtitles use the whole width. **The logos, the interviews, the
+  making-of and the attract film** fill the 4:3 frame and are shown in the middle with black sides (the list `full[]`
+  in `play_film`, `main.c`); their subtitles keep the Xbox's box inside the picture, 32 units from its edges
+  (`hud_subs_draw_in`). Before, a long line of an interview ran out over the black sides.
 
 ## 2.8 Sound
 

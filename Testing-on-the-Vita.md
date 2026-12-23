@@ -44,6 +44,8 @@ Things learned the hard way:
 - **Look before you act**: `ps` shows what runs. Never close a game while it loads or saves.
 - **Keep-awake** (`awake on/off/status`) is one shared setting. The timed form replaces a permanent "on" and lets the
   Vita sleep afterwards; switch it off at the end only if it was off before.
+- **Its `grep` knows no `\|`** ("this or that"): it finds nothing and says nothing. Use one pattern per `grep`. A
+  watcher waiting for `int.mp4 playing\|makingof.mp4 playing` never fired.
 
 ## 3.3 Installing
 
@@ -55,6 +57,10 @@ Things learned the hard way:
 | Trophy pictures should change | Raise `trophyset-version` in `tools/vita_trophies.py`, rebuild the VPK, install |
 
 Never copy `build/vita/eboot.bin` (the test app) over the game: it crashes at start.
+
+**Build the Vita version right before copying** and check that `build/vita/lotr.self` is newer than the last changed
+source file; after the start, the log's `built` line must show that time. Once only the PC version was rebuilt after a
+change, the Vita got the program from before it, and the tester found the "fixed" bug still there.
 
 **Big folders over Wi-Fi** (a whole data folder, gigabytes): `scp -r` breaks off when the connection resets, and
 ssh-vita's scp can hang after the last byte of a large file without ever returning. Copy file by file instead: skip
@@ -97,11 +103,20 @@ Things to know:
 - **A log that just stops is not always a crash.** The PS button puts the game in the background and its log stops.
   A real crash leaves a `psp2core-*.psp2dmp` file in `ux0:data`.
 - **Release builds write no log at all.** To read logs again, install a test build.
+- **A crash dump's name holds the time of the crash** (`psp2core-<Unix time>-...`), and dumps stay until deleted.
+  Compare it with `date` on the Vita before blaming the build that is running now.
+- **A wait in a menu shows as the time between two lines.** Options from a level's pause menu once took 1.2 s from
+  `screen 6 -> 5` to `front end: 4 3D figures ...`: the heroes being read again (chapter 2.6). A long SLOW line right
+  after `frame counter on` was the memory card waking up.
 
 ## 3.5 Screenshots
 
-- `ssh -T vita 'screenshot -'` gives a BMP of the screen. It can show slices of several frames (tearing); a paused game
-  gives a clean picture.
+- `ssh -T vita 'screenshot -'` gives a BMP of the screen, about one a second. It can show slices of several frames
+  (tearing), even a black band across, when the screen changes while it is read (a menu switching, a film); a paused
+  game gives a clean picture. **Take a second one before calling it a fault.**
+- **To catch a moment** the tester brings about (a film's subtitle line), take pictures in a loop as fast as possible
+  once they say they start it, or poll the log every 2 s for its start line (`film video/obint.mp4 playing`) and then
+  take pictures for 30 s.
 - It fails ("no valid framebuffer", or an empty file) when the screen is off or no game is running. `screen on` helps
   in the first case.
 - Take a screenshot at once when something looks wrong, then read the log: the SLOW lines' hero position is often the
